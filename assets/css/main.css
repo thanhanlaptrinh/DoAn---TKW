@@ -1,0 +1,46 @@
+@import url(../../assets/css/layout/header.css);
+
+
+@import url(../../assets/css/layout/footer.css);
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', Roboto, sans-serif;
+
+    box-sizing: border-box;
+}
+
+:root {
+    --main-width: 1267px;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333;
+    border-top: 1px solid transparent;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}
+
+
+@media screen and (max-width: 1300px) {
+    :root {
+        --main-width: 100%;
+    }
+}
