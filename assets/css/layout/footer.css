@@ -1,100 +1,192 @@
-.footer {
-    background: #1a1a1a;
-    color: #ddd;
-    margin-top: 50px;
-    font-family: 'Poppins', sans-serif;
-    margin-top: auto;
+/* ====================================================================================
+   FILE CSS DÙNG CHUNG CHO FOOTER WEBSITE KVTL COSMETICS (ĐÃ FIX LỖI HIỂN THỊ)
+   ==================================================================================== */
 
+:root {
+    --footer-bg-custom: #4a322c;     /* Nền màu nâu hồng đất đậm quý phái */
+    --footer-divider-pink: #b57a6c;  /* Sọc đứng phân tách các cột màu hồng đất sáng */
+    --footer-text-light: #ebdcd7;    /* Màu chữ phụ ngả hồng sữa nhạt */
+    --pink-hover: #985f53;           /* Màu khi hover qua các nút bấm */
 }
 
-.footer-container {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
-    margin: 20px auto;
-    width: var(--main-width);
-    padding: 0 15px;
+/* Đảm bảo nền phủ toàn bộ và có họa tiết chấm lưới mờ */
+.custom-style-footer {
+    background-color: var(--footer-bg-custom) !important;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1.2px) !important;
+    background-size: 4px 4px !important;
+    color: #ffffff !important;
 }
 
-.footer-title {
-    color: #B76E79;
+/* Reset toàn bộ thẻ a trong footer không bị chuyển sang màu xanh dương mặc định */
+.custom-style-footer a {
+    color: var(--footer-text-light) !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Đường sọc đứng phân chia giữa các cột (màn hình PC trở lên) */
+@media (min-width: 768px) {
+    .col-custom-divider {
+        border-right: 1px solid rgba(255, 255, 255, 0.15) !important;
+        position: relative;
+    }
+    /* Đốm đỏ đầu sọc đứng biến điệu tinh tế */
+    .col-custom-divider::after {
+        content: "";
+        position: absolute;
+        top: 0; right: -2px;
+        width: 3px; height: 15px;
+        background-color: var(--footer-divider-pink);
+    }
+}
+
+/* Thương hiệu và bài giới thiệu ngắn */
+.footer-logo-brand {
+    font-weight: bold;
     font-size: 18px;
-    margin-bottom: 15px;
-    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff !important;
+}
+.brand-icon-footer {
+    color: var(--footer-divider-pink);
+    margin-right: 5px;
+}
+.footer-intro-text {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--footer-text-light) !important;
+    opacity: 0.85;
 }
 
-.footer-text {
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.footer ul {
-    list-style: none;
-    padding: 0;
-}
-
-.footer ul li {
-    margin-bottom: 8px;
-}
-
-.footer ul li a {
-    text-decoration: none;
-    color: #ccc;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.footer ul li a:hover {
-    color: #B76E79;
-}
-
-/* social */
-.social {
-    margin-top: 10px;
-}
-
-.social i {
-    margin-right: 10px;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.social i:hover {
-    color: #B76E79;
-}
-
-/* bottom */
-.footer-bottom {
-    text-align: center;
-    padding: 15px;
-    border-top: 1px solid #333;
+/* Form đăng ký nhận tin Newsletter */
+.newsletter-title {
     font-size: 13px;
-    color: #999;
+    font-weight: bold;
+    color: #ffffff !important;
+    letter-spacing: 1px;
+}
+.text-muted-footer {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    font-size: 12px;
 }
 
-
-@media screen and (max-width:1000px) {
-    .footer-container {
-        grid-template-columns: repeat(1, 1fr);
-        gap: 10px;
-    }
+.newsletter-input::placeholder {
+    color: #ffffff !important; 
+    opacity: 0.8 !important; 
+}
+.newsletter-input {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #ffffff !important;
+    border-radius: 4px 0 0 4px !important;
+    font-size: 12.5px;
+    height: 36px;
+}
+.newsletter-input:focus {
+    border-color: var(--footer-divider-pink) !important;
+    box-shadow: none !important;
+}
+.btn-newsletter-go {
+    background-color: var(--footer-divider-pink) !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    font-size: 13px;
+    border-radius: 0 4px 4px 0 !important;
+    padding: 0 15px;
+    border: none;
+    height: 36px;
+}
+.btn-newsletter-go:hover {
+    background-color: var(--pink-hover) !important;
 }
 
-
-@media screen and (max-width:900px) {
-
-
-
-    .footer-title {
-        font-size: 13px;
-    }
-
-    .footer ul li a,
-    .footer-text,
-    .footer-container {
-        font-size: 11px;
-    }
+/* Tiêu đề chung từng cột */
+.footer-section-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff !important;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px !important;
 }
 
-@media screen and (max-width: 600px) {}
+/* Cột liên kết Navigation (In hoa + gạch chân mờ chuẩn style ảnh mẫu) */
+.footer-nav-links li, .footer-info-links li {
+    margin-bottom: 10px;
+}
+.footer-nav-links a {
+    text-decoration: underline !important; 
+    font-size: 12px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+.footer-nav-links a:hover, .footer-info-links a:hover {
+    opacity: 1 !important;
+    color: #ffffff !important;
+}
+
+.icon-arrow-small {
+    font-size: 10px;
+    color: var(--footer-divider-pink);
+}
+
+/* Nhãn We Accept thanh toán */
+.accept-text {
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffffff !important;
+}
+.payment-badge {
+    font-size: 9px;
+    font-weight: bold;
+    padding: 3px 7px;
+    border-radius: 4px;
+    color: #ffffff !important;
+    display: inline-block;
+}
+.card-visa { background-color: #1a1f71; }
+.card-master { background-color: #ea001b; }
+.card-momo { background-color: #a50064; }
+.card-vnpay { background-color: #005baa; }
+
+/* Thông tin liên hệ */
+.contact-info-list {
+    color: var(--footer-text-light) !important;
+}
+.contact-icon {
+    color: var(--footer-divider-pink);
+    width: 14px;
+}
+.border-top-dashed {
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+}
+.footer-social-icons a i {
+    color: #ffffff !important;
+    opacity: 0.75;
+}
+.footer-social-icons a:hover i {
+    opacity: 1 !important;
+    color: var(--footer-divider-pink) !important;
+}
+
+/* Khối đáy trang & badge Chat */
+.footer-bottom-bar {
+    background-color: rgba(0, 0, 0, 0.2) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.copyright-text {
+    color: var(--footer-text-light) !important;
+    opacity: 0.5;
+    font-size: 11px;
+}
+.offline-message-badge {
+    background-color: var(--footer-divider-pink) !important;
+    color: #ffffff !important;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.offline-message-badge:hover {
+    background-color: var(--pink-hover) !important;
+}
